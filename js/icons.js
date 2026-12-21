@@ -1,0 +1,43 @@
+const paths = {
+  input:'<path d="m12 3 9 5-9 5-9-5 9-5Z M3 12l9 5 9-5 M3 16l9 5 9-5"/>',
+  cube:'<path d="m12 2 9 5v10l-9 5-9-5V7l9-5Z M3 7l9 5 9-5 M12 12v10"/>',
+  sketch:'<path d="m3 20 6-9 5 4 7-12"/><circle cx="3" cy="20" r="2" fill="white"/><circle cx="9" cy="11" r="2" fill="white"/><circle cx="14" cy="15" r="2" fill="white"/><circle cx="21" cy="3" r="2" fill="white"/>',
+  undo:'<path d="m9 4-6 5 6 5 M3 9h12a7 7 0 0 1 0 14"/>',
+  redo:'<path d="m15 4 6 5-6 5 M21 9H9a7 7 0 0 0 0 14"/>',
+  reset:'<path d="M20 7a9 9 0 1 1-7-4 M16 2h5v5"/>',
+  help:'<circle cx="12" cy="12" r="10"/><path d="M9 8a3 3 0 1 1 3 4v2 M12 18h.01"/>',
+  export:'<path d="M12 3v12 m-5-5 5 5 5-5 M4 16v5h16v-5"/>',
+  info:'<circle cx="12" cy="12" r="10"/><path d="M12 11v6 M12 7h.01"/>',
+  grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+  plus:'<path d="M12 4v16 M4 12h16"/>',
+  check:'<path d="m5 12 4 4L19 6"/>',
+  select:'<path d="m5 3 14 11-7 1-3 6-4-18Z"/>',
+  move:'<path d="M12 2v20 M2 12h20 M8 6l4-4 4 4 M8 18l4 4 4-4 M6 8l-4 4 4 4 M18 8l4 4-4 4"/>',
+  draw:'<path d="m4 16-1 5 5-1L21 7l-5-5L4 16Z M14 4l5 5"/>',
+  vertex:'<rect x="4" y="4" width="5" height="5" rx="1"/><rect x="15" y="15" width="5" height="5" rx="1"/><path d="m9 9 6 6 M15 5h6 M18 2v6"/>',
+  trash:'<path d="M3 6h18 M9 6V3h6v3 M5 6l1 15h12l1-15 M10 10v7 M14 10v7"/>',
+  box:'<rect x="3" y="3" width="18" height="18" rx="2" stroke-dasharray="3 3"/>',
+  home:'<path d="m3 11 9-8 9 8 M5 10v11h5v-7h4v7h5V10"/>',
+  full:'<path d="M3 9V3h6 M15 3h6v6 M21 15v6h-6 M9 21H3v-6"/>',
+  edge:'<path d="M5 19 19 5"/><circle cx="5" cy="19" r="3" fill="white"/><circle cx="19" cy="5" r="3" fill="white"/>',
+  target:'<circle cx="12" cy="12" r="6"/><path d="M12 1v5 M12 18v5 M1 12h5 M18 12h5"/>',
+  user:'<circle cx="12" cy="7" r="4.7"/><path d="M3 21v-1c0-8 18-8 18 0v1Z"/>',
+  lock:'<rect x="4" y="10" width="16" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/>',
+  eye:'<path d="M2 12s3.7-7 10-7 10 7 10 7-3.7 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3.2"/>',
+  off:'<path d="M2 2l20 20M5 7q-2 2-3 5s3.7 7 10 7q3 0 5-1M9 5q2-.5 3 0c6.3 0 10 7 10 7q-1 2-2 3M9 10a3 3 0 0 0 5 5"/>',
+  close:'<path d="M6 6l12 12M18 6 6 18"/>',
+  upload:'<path d="M12 16V3m-5 5 5-5 5 5M4 15v6h16v-6"/>',
+  pen:'<path d="m3 21 4-11 10-5 2 2-5 10-11 4Zm0 0 7-7m6-11 5 5"/><circle cx="11" cy="13" r="1.4"/>',
+  sliders:'<path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/>',
+  exit:'<path d="M12 3H4v18h8m-2-9h11m-4-4 4 4-4 4"/>',
+  shrink:'<path d="M9 3v6H3m12-6v6h6M3 15h6v6m12-6h-6v6"/>',
+  lines:'<path d="M3 19 9 7l6 6 6-9M4 21h16"/>',
+  file:'<path d="M5 3h10l4 4v14H5zM14 3v5h5M9 13h6m-6 4h4"/>',
+  rotate:'<path d="M21 12a9 9 0 1 1-3-6.7L21 8M16 8h5V3"/><path d="m10 9 5 3-5 3Z"/>',
+  pause:'<path d="M8 5v14m8-14v14"/>',
+  pointer:'<path d="m3 11 18-8-8 18-2-8Z"/>'
+};
+export const icon = name => '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24">'+paths[name]+'</svg>';
+export function populateIcons(){
+  document.querySelectorAll('[data-icon]').forEach(el=>{el.innerHTML=icon(el.dataset.icon)});
+}

@@ -2,115 +2,145 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore Any2Building on SketchYourCity. Compare interactive 3D building reconstructions from point clouds, images, and geometric priors.">
-  <meta name="theme-color" content="#ffffff">
-  <title>SketchYourCity</title>
-  <link rel="canonical" href="https://henryhoou.github.io/SketchYourCity/">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="SketchYourCity">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#eff4f9">
+  <meta name="description" content="Build 3D line sketches from building meshes. Orbit a city block, edit structural edges, draw in space and export your work.">
+  <meta property="og:title" content="Sketch Your City">
+  <meta property="og:description" content="An interactive 3D architectural sketch editor based on Any2Building.">
   <meta property="og:url" content="https://henryhoou.github.io/SketchYourCity/">
-  <meta property="og:description" content="Explore Any2Building and compare interactive 3D building reconstructions from point clouds, images, and geometric priors.">
-  <meta property="og:image" content="https://henryhoou.github.io/SketchYourCity/assets/teaser-paper.webp">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://henryhoou.github.io/SketchYourCity/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261122-2">
-  <script src="script.js?v=20261122" defer></script>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter.woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <title>Sketch Your City</title>
+  <script type="module" src="js/app.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <main id="main">
-    <header class="hero container">
-      <h1><span class="wordmark">SketchYourCity</span><span class="paper-title">Unifying Point Clouds and Images for Building Reconstruction<br class="desktop-break"> via Shared Spatial Queries</span></h1>
-      <p class="authors"><a href="https://henryhoou.github.io/Any2Building/">Any2Building</a> · Hongye Hou et al.</p>
-      <p class="affiliation">AI4City Lab · HKUST(GZ)</p>
-      <div class="publication-links">
-        <a class="publication-button" href="https://arxiv.org/abs/2611.23187"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/></svg>Paper</a>
-        <a class="publication-button" href="https://github.com/HenryHoou/Any2Building"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5-7 7 7 7m8-14 7 7-7 7M14 3l-4 18"/></svg>Code</a>
+<main id="login">
+  <div class="entry">
+    <div class="intro">
+      <img width="888" height="777" src="assets/city.svg" alt="A wireframe building reduced to a structural line sketch, with a city skyline in the background.">
+    </div>
+    <div class="entry-panel">
+      <section class="login-card">
+        <div class="identity">
+          <img width="112" height="62" src="assets/favicon.svg" alt="">
+          <div><h1>Sketch Your City</h1><p>A Structural Line Sketch Editor Based on Any2Building</p></div>
+        </div>
+        <h2>Welcome Back</h2>
+        <p class="welcome">Log in to continue your city sketching journey.</p>
+        <form id="loginForm" method="dialog" autocomplete="off">
+          <label class="login-label" for="user">Username</label>
+          <div class="input-box"><i data-icon="user"></i>
+            <input type="text" id="user" placeholder="Enter your username" value="sketcher" maxlength="32" required spellcheck="false" autocapitalize="none" autocomplete="off">
+          </div>
+          <label class="login-label" for="password">Password</label>
+          <div class="input-box"><i data-icon="lock"></i>
+            <input type="password" id="password" placeholder="Enter your password" value="citydemo" maxlength="64" required autocomplete="off">
+            <button type="button" id="reveal" aria-label="Show password" aria-pressed="false"><i data-icon="eye"></i></button>
+          </div>
+          <div class="login-options">
+            <label><input type="checkbox" id="remember" checked>Remember me</label>
+            <button type="button" class="text-btn" id="forgot">Forgot password?</button>
+          </div>
+          <p id="loginAlert" role="status"></p>
+          <button type="submit" class="primary" id="signIn">Log In</button>
+        </form>
+        <div class="create">New here? <button class="text-btn" id="newAccount">Create account</button></div>
+        <noscript>Enable JavaScript to open the 3D editor.</noscript>
+      </section>
+    </div>
+  </div>
+</main>
+
+<div id="studio" hidden>
+  <header>
+    <div class="brand"><img src="assets/favicon.svg" width="54" height="32" alt="">Sketch Your City</div>
+    <span class="subtitle">A Structural Line Sketch Editor Based on Any2Building</span>
+    <nav class="actions" aria-label="Sketch actions">
+      <button id="undo" title="Undo (Ctrl / ⌘ Z)" aria-label="Undo" disabled><i data-icon="undo"></i><span>Undo</span></button>
+      <button id="redo" title="Redo (Ctrl / ⌘ Shift Z)" aria-label="Redo" disabled><i data-icon="redo"></i><span>Redo</span></button>
+      <button id="reset" title="Reset sketch" aria-label="Reset sketch"><i data-icon="reset"></i><span>Reset</span></button>
+      <button id="help" title="Editor guide" aria-label="Help"><i data-icon="help"></i></button>
+      <button id="export" class="primary" title="Export sketch" aria-label="Export sketch"><i data-icon="export"></i><span>Export</span></button>
+      <button id="account" aria-label="Profile and log out" title="Profile and log out">S</button>
+    </nav>
+  </header>
+  <main class="shell">
+    <aside class="panel sidebar" id="inputs">
+      <h2><i data-icon="input"></i>Input<button id="blocks" title="Explore city blocks">City blocks</button><button class="drawer-close" aria-label="Close input panel"><i data-icon="close"></i></button></h2>
+      <div class="scroll">
+        <label class="field-label" for="observation">Observation Type</label>
+        <select id="observation">
+          <option value="prior">Image + Prior</option>
+          <option value="cloud">Point Cloud</option>
+          <option value="image">Image</option>
+          <option value="paired">Point Cloud + Image</option>
+          <option value="block">City Blocks</option>
+          <option value="local" disabled>My Imports</option>
+        </select>
+        <div id="observationArea">
+          <button class="preview" id="preview" aria-label="Enlarge observation"></button>
+          <div id="obsOptions"></div>
+        </div>
+        <div class="sample-title"><h3><i data-icon="grid"></i><span id="sampleTitle">Building Samples</span></h3>
+          <button id="importBtn" aria-label="Import OBJ or sketch JSON" title="Import OBJ or sketch JSON"><i data-icon="plus"></i></button>
+          <input type="file" id="file" accept=".obj,.json" hidden>
+        </div>
+        <div id="samples"></div>
+        <button id="importLink" class="secondary"><i data-icon="upload"></i>Import OBJ / JSON</button>
       </div>
-    </header>
-
-    <figure id="teaser" class="teaser container">
-      <a href="https://huggingface.co/hongye02/Any2Building" aria-label="Any2Building on Hugging Face"><img src="assets/teaser-paper.webp?v=20261122" width="3480" height="1512" fetchpriority="high" alt="One model, four observation settings: airborne LiDAR points, image with sparse points, remote-sensing image, and image with a geometric prior."></a>
-    </figure>
-
-    <section id="videos" class="video-grid container" aria-label="Reconstruction videos">
-      <figure>
-        <video controls playsinline preload="none" poster="assets/showcase/completion-poster.jpg" aria-label="Point-cloud completion">
-          <source src="assets/showcase/Any2Building_SevenBuildings.mp4" type="video/mp4">
-          <source src="assets/showcase/Any2Building_SevenBuildings.webm" type="video/webm">
-        </video>
-        <figcaption>Point-cloud completion</figcaption>
-      </figure>
-      <figure>
-        <video controls playsinline preload="none" poster="assets/showcase/city-first-frame.jpg" aria-label="City-scale reconstruction">
-          <source src="assets/showcase/Any2Building_ThreeCities.mp4" type="video/mp4">
-          <source src="assets/showcase/Any2Building_ThreeCities.webm" type="video/webm">
-        </video>
-        <figcaption>City-scale reconstruction</figcaption>
-      </figure>
-    </section>
-
-    <section id="interactive" class="viewer-section wide section" aria-labelledby="interactive-title" aria-busy="true">
-      <h2 id="interactive-title">Interactive comparisons</h2>
-      <p id="viewer-loading" class="viewer-loading" role="status">Loading interactive results…</p>
-      <nav id="modules" class="result-tabs" aria-label="Dataset"></nav>
-      <nav id="tasks" class="result-tabs" aria-label="Observation setting"></nav>
-      <h3 id="heading" class="visually-hidden" aria-live="polite"></h3>
-      <div class="filters">
-        <div class="filter-group"><span>Building</span><div id="cases" class="group"></div></div>
-        <div class="filter-group"><span>Compare with</span><div id="methods" class="group"></div></div>
+    </aside>
+    <section id="viewport" class="panel">
+      <div class="viewbar">
+        <button class="drawer-toggle" data-open="inputs" aria-label="Open building samples"><i data-icon="input"></i><span>Samples</span></button>
+        <div class="tabs" role="group" aria-label="Representation">
+          <button id="meshTab" title="Original wireframe"><i data-icon="cube"></i>Mesh</button>
+          <button id="sketchTab" aria-pressed="true"><i data-icon="sketch"></i>Sketch</button>
+        </div>
+        <label class="sync"><input type="checkbox" class="switch" id="sync" checked aria-label="Synced camera"><span>Synced camera</span></label>
+        <select id="projection" aria-label="Projection"><option value="ortho">Ortho</option><option value="persp">Persp</option></select>
+        <button class="drawer-toggle" data-open="properties" aria-label="Open inspector"><i data-icon="sliders"></i><span>Inspector</span></button>
       </div>
-      <div class="stage"><div id="refs" class="refs"></div><div id="ours" class="card ours"></div><div id="other" class="card"></div></div>
-      <div class="viewer-foot"><span>Drag to rotate · Scroll to zoom</span><button type="button" id="reset" class="tab-button">Reset view</button></div>
-    </section>
-
-    <section id="method" class="container section" aria-labelledby="method-title">
-      <h2 id="method-title">Method</h2>
-      <figure class="pipeline"><a href="assets/pipeline.webp?v=20261122" aria-label="View the full pipeline figure"><img src="assets/pipeline.webp?v=20261122" width="1443" height="553" loading="lazy" alt="Any2Building pipeline and shared spatial query conditioner from Figure 2 of the paper."></a></figure>
-      <p class="method-caption">Occupancy-supervised spatial queries align point clouds, images, and optional priors in 3D, guiding structure generation and low-poly surface reconstruction.</p>
-    </section>
-
-    <section id="results" class="container section" aria-labelledby="results-title">
-      <h2 id="results-title">Quantitative results</h2>
-      <p class="section-intro">BuildingWorld-Image · Final low-poly reconstruction</p>
-      <div class="table-wrap" role="region" aria-label="Reconstruction results" tabindex="0">
-        <table>
-          <thead><tr><th scope="col">Input</th><th scope="col">CD<sub>L1</sub> ↓</th><th scope="col">CD<sub>L2</sub> ↓</th><th scope="col">F-score (%) ↑</th></tr></thead>
-          <tbody><tr><th scope="row">Point cloud</th><td>8.65</td><td>0.40</td><td><strong>97.19</strong></td></tr>
-<tr><th scope="row">Sparse points + image</th><td>26.00</td><td>10.07</td><td><strong>77.41</strong></td></tr>
-<tr><th scope="row">Single image</th><td>38.90</td><td>6.32</td><td><strong>62.82</strong></td></tr>
-<tr><th scope="row">Image + geometric prior</th><td>17.23</td><td>1.53</td><td><strong>78.64</strong></td></tr></tbody>
-        </table>
+      <div id="canvaswrap">
+        <canvas id="scene" tabindex="0" aria-label="3D building sketch. Drag empty space to orbit, use the wheel to zoom and Shift-drag to pan."></canvas>
+        <div class="tools" id="tools" role="group" aria-label="Drawing tools"></div>
+        <div class="instruction" id="instruction"></div>
+        <div class="viewcontrols">
+          <button id="home" title="Fit sketch" aria-label="Fit sketch"><i data-icon="home"></i></button>
+          <div id="views" role="group" aria-label="View direction"></div>
+          <button id="fullscreen" title="Expand view" aria-label="Expand view"><i data-icon="full"></i></button>
+        </div>
+        <div id="loading" role="status">Loading sample…</div>
       </div>
-      <p class="table-note">CD × 10³ · F-score at 2% · Input settings follow <a href="https://arxiv.org/html/2611.23187v2#S4.T2">Tables 2–3</a>.</p>
     </section>
-
-    <section id="news" class="container section news-section" aria-labelledby="news-title">
-      <h2 id="news-title">News</h2>
-      <ul class="news-list">
-        <li><time datetime="2026-11-01">2026.11.01 <span class="new">NEW</span></time><img src="assets/trophy-gold.svg" width="32" height="32" alt="Champion trophy"><p><strong>National Champion · Grand Prize</strong><br>LoD2 Building Reconstruction Track, National LiDAR Point Cloud Conference.</p></li>
-        <li><time datetime="2026-06">2026.06</time><img src="assets/trophy-silver.svg" width="32" height="32" alt="Runner-up trophy"><p><strong>Runner-up · 2nd Place</strong><br>CVPR 2026 BuildingWorld Workshop.</p></li>
-      </ul>
-    </section>
-
-    <section id="citation" class="container section citation-section" aria-labelledby="citation-title">
-      <h2 id="citation-title">BibTeX</h2>
-      <pre><code>@article{hou2026any2building,
-  title={Any2Building: Unifying Point Clouds and Images for
-         Building Reconstruction via Shared Spatial Queries},
-  author={Hou, Hongye and Li, Zhuoxiao and Liu, Xiangyu and Wang, Tengxi
-          and Ou, Jing and Wu, Dongli and Zhang, Shuai
-          and Hua, Tongyan and Zhao, Wufan},
-  journal={arXiv preprint arXiv:2611.23187},
-  year={2026}
-}</code></pre>
-    </section>
-
-    <section id="commercial" class="container section license-section" aria-labelledby="license-title">
-      <h2 id="license-title">License &amp; commercial use</h2>
-      <p>The <a href="https://github.com/HenryHoou/Any2Building/blob/main/LICENSE">AI4City Technology License v1.0</a> permits non-commercial academic research and internal evaluation. Commercial use requires prior written authorization; contact <a href="mailto:wufanzhao@hkust-gz.edu.cn">wufanzhao@hkust-gz.edu.cn</a>. Third-party components retain their own licenses.</p>
-    </section>
+    <aside class="panel inspector" id="properties">
+      <h2><i data-icon="sliders"></i>Inspector<button class="drawer-close" aria-label="Close inspector"><i data-icon="close"></i></button></h2>
+      <div class="scroll">
+        <div id="inspector"></div>
+        <section class="display-options">
+          <h3>Line style</h3>
+          <div class="kv"><label for="style">Stroke</label><select id="style"><option value="ink">Ink</option><option value="pencil">Pencil</option></select></div>
+          <div class="kv"><label for="color">Line color</label><input type="color" id="color" value="#152d42"></div>
+          <div class="kv"><label for="weight">Line weight</label><span id="weightVal"></span></div>
+          <input type="range" id="weight" min="0.5" max="3.5" step="0.1" value="1.7">
+          <label class="kv">Hidden lines<input class="switch" type="checkbox" id="hiddenLines"></label>
+          <label class="kv">Ground grid<input class="switch" type="checkbox" id="grid" checked></label>
+        </section>
+      </div>
+    </aside>
+    <div id="shade" hidden></div>
   </main>
-  <footer class="container footer"><a href="https://github.com/ai4city-hkust">AI4City Lab · HKUST(GZ)</a><a href="https://huggingface.co/hongye02/Any2Building">Hugging Face</a><a href="https://github.com/HenryHoou/SketchYourCity">Website source</a></footer>
+  <footer>
+    <i data-icon="info"></i><strong id="statusName"></strong><span class="badge" id="statusMode">3D Sketch</span>
+    <span id="counts"></span><span id="position"></span><span id="saved"></span>
+  </footer>
+</div>
+<dialog id="modal" aria-labelledby="dialogTitle">
+  <div class="dialog-title"><h2 id="dialogTitle"></h2><button id="dismiss" aria-label="Close dialog"><i data-icon="close"></i></button></div>
+  <div id="dialogBody"></div>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 888 777" fill="none">
+ <defs>
+  <linearGradient id="haze" x2="1" y2="1"><stop stop-color="#eff5fa"/><stop offset="1" stop-color="#f6f9fc"/></linearGradient>
+  <linearGradient id="window" x2=".3" y2="1"><stop stop-color="#fff" stop-opacity=".94"/><stop offset="1" stop-color="#f3f7fa"/></linearGradient>
+  <linearGradient id="aqua" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#a2ebe1"/><stop offset="1" stop-color="#3abfa8"/></linearGradient>
+  <linearGradient id="glow"><stop stop-color="#edfdfa"/><stop offset="1" stop-color="#dcf8f6"/></linearGradient>
+  <filter id="shadow" x="-24%" y="-30%" width="152%" height="180%"><feDropShadow dx="1" dy="10" stdDeviation="10" flood-color="#355f73" flood-opacity=".13"/></filter>
+  <filter id="focus" x="-24%" y="-30%" width="155%" height="180%"><feDropShadow dx="3" dy="14" stdDeviation="14" flood-color="#00a698" flood-opacity=".18"/></filter>
+  <filter id="float" x="-14%" y="-30%" width="140%" height="180%"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#204559" flood-opacity=".12"/></filter>
+  <g id="dots" fill="#c0d0d9"><circle r="5.5"/><circle cx="19" r="5.5"/><circle cx="38" r="5.5"/></g>
+  <g id="cube" stroke-linejoin="round" stroke-width="1.6"><path d="M0 7 12 0l12 7v14l-12 7-12-7ZM0 7l12 7L24 7M12 14v14"/></g>
+  <g id="pen" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m1 27 3-9L21 1q1-1 2 0l4 4q1 1 0 2L10 24Zm3-9 6 6M18 4l6 6M1 27h25"/></g>
+  <pattern id="glass" width="5" height="7" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="2" height="3.5" fill="#fff" opacity=".45"/></pattern>
+  <g id="tree" stroke-linejoin="round" stroke-linecap="round">
+   <path d="M0-16C-6-10-10-10-17-11Q-20-9-22-15C-35-15-37-27-32-32C-35-40-31-46-26-46Q-29-56-18-56C-19-63-14-66-10-64Q-10-78 1-78Q12-78 12-62C21-64 29-56 24-46Q36-44 30-32C39-23 29-12 24-15Q19-8 12-13L1-7" stroke-width="1.32"/>
+   <path d="m-3 2 1.8-10v-26m1 22 1-30M2 2 .5-10l2-12 10-13m-12 23-5-11-9-8m14 20 6-8 9-5"/>
+  </g>
+  <g id="park"><path fill="#c2e1df" d="M0 0C-11 4-24-6-20-14Q-20-24-11-26Q-6-43-1-43Q7-43 11-26C17-24 22-17 18-12Q21-2 0 0Z"/><path d="M0 14v-41M-10-17 0-6l10-13" stroke="#92c8c5" stroke-width="1.5"/></g>
+ </defs>
+ <rect width="888" height="777" fill="url(#haze)"/>
+ <g opacity=".8">
+  <path fill="#d4e6e9" d="M0 737q104 25 191 9t153 3c123 0 190-67 267-63s41 33 125-15c64-38 97-22 152-4v110H0Z"/>
+  <path fill="#ccdee2" d="M82 752v-15l19-7h18v-24h22v12h6v-45h37v43h11v-21h26v20h7v-65l12-2 1-19 2 19 15 2v60h13v-8h7v18h6v-32h27v31h11v-16h24v19h13v-12h23v45H82Z"/>
+  <path fill="url(#glass)" d="M151 680h22v31h-22Zm80-22h10v35h-10Zm55 34h14v20h-14Zm-89 5h10v11h-10Z"/>
+  <path fill="#badad9" d="M0 759c137-8 125-25 207-29s88 24 163 16c81-9 69 18 180-3s86-35 171-17 94 7 167-1v52H0Z"/>
+  <path fill="#e0eeef" opacity=".55" d="M195 777c92-12 127-33 177-32s65 19 138 3 153-19 221 4l90 25Z"/>
+  <use href="#park" transform="translate(62 739) scale(1.62 1.06)"/><use href="#park" transform="translate(773 727) scale(.66 .93)"/><use href="#park" transform="translate(800 727) scale(.69 .98)"/>
+ </g>
+ <g font-family="Arial, sans-serif" font-size="18" letter-spacing="-.4" font-weight="500" stroke-linecap="round" stroke-linejoin="round">
+  <g transform="translate(71 121) skewY(-2.65)">
+   <rect width="476" height="296" rx="24" fill="url(#window)" stroke="#bfcfdd" filter="url(#shadow)"/>
+   <use href="#dots" x="409" y="24"/>
+   <use href="#cube" x="37" y="18" stroke="#007f79"/>
+   <text fill="#08223c" x="77" y="39">Wireframe Mesh</text>
+   <rect x="15" y="58" width="446" height="224" rx="16" stroke="#d0dde6"/>
+   <g stroke="#59c2b9" stroke-width=".9">
+    <path d="M15 246h18v-21h25v-37l111-42v-20l111-43 103 53v52l50-8 18 8v56l-278-11-140 13M58 189v55M173 146v93M169 146l4-2 104 33M280 83v145m103-93v109M433 180v62" stroke="#0c9c90" stroke-width="1.55"/>
+    <path d="M58 204l115-60M58 204l44-33 24 66 47-93-42 17-41 81L58 204l34 1 34-8 47-53-8 35-39 18-37 19 37 21 47-58m-83 63 .4-37M58 243l32-38M173 239l51-20 56-91-111-2 111-43-54 66-3 70-50-75 66 16 41 68M173 239l107-111 103 40-103-85-38 18-19 48 57-21 28-27 36 41 39 26M173 169l50 16 57 14 103 15-39-72-14 87M280 176l64-34 39 46 50-8 18 19-68 3 50-22v17m-121-95 32 40 18-17 21 43M15 258l110-17m-63 30 114-30 55 14m-73 13 74-15-59-14"/>
+    <path d="M36 246l21-20-17 1 18 15m165-57 17-76 41-26 1 46 48 100 37-57-5-47M17 246l166-6 125 7" stroke-opacity=".65"/>
+   </g>
+  </g>
+  <path d="M244 422q5 39 60 38m-12-10 12 10-12 11" stroke="url(#aqua)" stroke-width="5" stroke-linejoin="round"/>
+  <g transform="translate(321 326) skewY(-3.55)">
+   <rect width="496" height="304" rx="23" stroke="#21b6ad" stroke-width="1.2" fill="url(#window)" filter="url(#focus)"/>
+   <use href="#dots" x="429" y="26"/>
+   <use href="#pen" x="42" y="17" stroke="#006c68"/><text fill="#08223c" x="87" y="40" font-size="20">Line Sketch</text>
+   <rect x="15" y="58" width="466" height="230" rx="16" stroke="#d2dce4"/>
+   <g stroke="#24323c" stroke-width="1.4">
+    <path d="m16 253 69 1 101-3 107 8 122 8 65 2M85 254v-74l101-31 230 73v45M85 200l101-29 92 23v64M186 149v110m-93-63v54m16-56v58m-55 13 132-6 123 28m-264-21 36-1M177 151v-27l116-39 93 54v74M189 148v-11l104-33 93 49M293 85v174m62-121v64m24-53v60M293 202l130 34m-78-19v45m41-36v39"/>
+    <path d="m389 271 71 12m-143-21 95 21m4-15 59 14m-116-52v32" stroke="#a1afb9" stroke-width=".85"/>
+    <g fill="#f8fafc"><use href="#tree" transform="translate(65 260) scale(1 1.28)"/><use href="#tree" transform="translate(441 277) scale(.98 1.24)"/></g>
+    <path d="M45 266h38m343 10 33 2"/>
+   </g>
+  </g>
+  <g filter="url(#float)" stroke="#cddae2">
+   <rect x="600" y="136" width="235" height="53" rx="17" fill="url(#glow)"/>
+   <rect x="600" y="204" width="235" height="53" rx="17" fill="url(#window)"/>
+   <rect x="59" y="481" width="217" height="54" rx="17" fill="url(#window)"/>
+   <rect x="59" y="549" width="199" height="53" rx="17" fill="url(#window)"/>
+  </g>
+  <g stroke-width="1.8" stroke="#00615f">
+   <path d="m622 157 14-7 13 7-13 7Zm0 6 14 7 13-7m-27 6 14 7 13-7"/>
+   <use href="#cube" x="619" y="217"/><use href="#pen" x="81" y="495"/>
+   <path d="M100 573c0 6-10 16-10 16s-11-10-11-16a10.5 10.5 0 0 1 21 0Z"/><circle cx="89.5" cy="572" r="3.7"/>
+  </g>
+  <g fill="#06253b" font-size="19">
+   <text x="668" y="170" font-weight="600" fill="#014951">Mesh → Sketch</text>
+   <text x="664" y="237">3D Reconstruction</text>
+   <text x="124" y="516">Urban Sketching</text>
+   <text x="119" y="583">City Modeling</text>
+  </g>
+ </g>
+</svg>
