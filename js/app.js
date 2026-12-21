@@ -11,7 +11,7 @@ function dialog(title,content){
   if(!modal.open)modal.showModal();
 }
 $('dismiss').onclick=()=>modal.close();
-for(const button of document.querySelectorAll('.film')){
+for(const button of document.querySelectorAll('.film, .overview-film')){
   button.onclick=()=>{
     const title=button.querySelector('strong').textContent;
     dialog(title,'<video controls playsinline></video><p hidden>Video unavailable. <a>Open the MP4</a></p>');

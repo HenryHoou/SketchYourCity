@@ -512,3 +512,20 @@ button{touch-action:manipulation}
 #blocks:hover{background:#d5efeb}
 #blocks+.drawer-close{margin-left:0}
 #displayName{overflow-wrap:anywhere}
+
+/* Project film and editor */
+.poster-actions{display:flex;align-items:center;gap:clamp(12px,1.45vw,27px);margin-top:clamp(18px,2.9svh,32px)}
+.poster-actions #openEditor{margin:0}
+.overview-film{gap:8px;font-size:clamp(14px,1.1vw,18px);color:#11394d;height:44px;padding:0 5px}
+.overview-film strong{font-weight:620}
+.overview-film svg{color:var(--green)}
+.overview-film span{font-variant-numeric:tabular-nums;font-size:.88em;color:#537176}
+@media(max-width:990px){
+  .poster-actions #openEditor{gap:10px;padding:0 16px;font-size:14px}
+  .overview-film{gap:6px}
+}
+@media(max-width:370px){
+  .poster-actions #openEditor{gap:6px;padding:0 11px}
+  .poster-actions{gap:6px}
+  .overview-film{font-size:13px}
+}

@@ -12,9 +12,9 @@
   <link rel="canonical" href="https://henryhoou.github.io/SketchYourCity/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter.woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=poster1">
+  <link rel="stylesheet" href="styles.css?v=overview1">
   <title>Sketch Your City</title>
-  <script type="module" src="js/app.js?v=poster1"></script>
+  <script type="module" src="js/app.js?v=overview1"></script>
 </head>
 <body>
 <main id="poster">
@@ -23,7 +23,14 @@
       <div class="kicker"><img width="58" height="32" src="assets/favicon.svg" alt=""> Architectural sketching</div>
       <h1 id="project">Sketch Your <span>City<svg viewBox="0 0 160 17" aria-hidden="true"><path d="M1 13Q68 -2 157 5Q71 6 23 15Q80 3 153 10" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg></span></h1>
       <p>Explore buildings from aerial images and point clouds. Move a roofline, connect corners and draw in 3D.</p>
-      <a id="openEditor" href="#editor">Open editor <i data-icon="right"></i></a>
+      <div class="poster-actions">
+        <a id="openEditor" href="#editor">Open editor <i data-icon="right"></i></a>
+        <button type="button" class="overview-film" aria-haspopup="dialog" aria-label="Play project overview, 30 seconds"
+          data-mp4="assets/showcase/OverviewSketch.mp4" data-webm="assets/showcase/OverviewSketch.webm" data-poster="assets/showcase/OverviewSketch.jpg">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="currentColor"><circle cx="12" cy="12" r="10.8" stroke="currentColor" fill="none" stroke-width="1.6"/><path d="M9 6.8 17 12l-8 5.2Z"/></svg>
+          <strong>Overview</strong><span>0:30</span>
+        </button>
+      </div>
     </div>
     <div class="city-art">
       <img width="2400" height="1000" src="assets/poster/district.png" alt="Line drawing of Kai Tak Stadium and the surrounding Hong Kong streets" fetchpriority="high">
