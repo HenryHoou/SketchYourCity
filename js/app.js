@@ -41,16 +41,17 @@ for(const button of document.querySelectorAll('.film')){
     const title=button.querySelector('strong').textContent;
     dialog(title,'<video controls playsinline></video><p hidden>Video unavailable. <a>Open the MP4</a></p>');
     const video=modal.querySelector('video');
-    video.setAttribute('aria-label','Any2Building · '+title);
+    video.setAttribute('aria-label','Sketch Your City · '+title);
     video.poster=button.querySelector('img').src;
     const fallback=video.nextElementSibling;
     fallback.querySelector('a').href=button.dataset.mp4;
     // Defer both formats until the visitor chooses a film.
-    for(const format of ['webm','mp4']){
+    const formats=video.canPlayType('video/mp4; codecs="avc1.640028"')?['mp4','webm']:['webm','mp4'];
+    for(const format of formats){
       const source=document.createElement('source');
       source.src=button.dataset[format];
       source.type=format==='webm'?'video/webm; codecs="vp9"':'video/mp4';
-      if(format==='mp4')source.onerror=()=>{fallback.hidden=false};
+      if(format===formats[1])source.onerror=()=>{fallback.hidden=false};
       video.append(source);
     }
     modal.addEventListener('close',()=>{
