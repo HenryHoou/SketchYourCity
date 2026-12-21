@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#eff4f9">
+  <meta name="theme-color" content="#fcfcf9">
   <meta name="description" content="Build 3D line sketches from building meshes. Orbit a city block, edit structural edges, draw in space and export your work.">
   <meta property="og:title" content="Sketch Your City">
   <meta property="og:description" content="An interactive 3D architectural sketch editor based on Any2Building.">
@@ -12,63 +12,112 @@
   <link rel="canonical" href="https://henryhoou.github.io/SketchYourCity/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter.woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=sketch-films">
+  <link rel="stylesheet" href="styles.css?v=poster1">
   <title>Sketch Your City</title>
-  <script type="module" src="js/app.js?v=sketch-films"></script>
+  <script type="module" src="js/app.js?v=poster1"></script>
 </head>
 <body>
-<main id="login">
-  <div class="entry">
+<main id="poster">
+  <section class="masthead" aria-labelledby="project">
     <div class="intro">
-      <img class="illustration" width="888" height="777" src="assets/city.svg" alt="A wireframe building reduced to a structural line sketch, with a city skyline in the background.">
-      <section class="films" aria-label="Sketch Your City films">
-        <button class="film" type="button" aria-haspopup="dialog"
-          data-webm="assets/showcase/SevenBuildingsSketch.webm" data-mp4="assets/showcase/SevenBuildingsSketch.mp4">
-          <span class="preview-frame"><img width="960" height="540" src="assets/showcase/SevenBuildingsSketch.jpg" alt=""></span>
-          <span><strong><span>Seven </span>buildings</strong><small><span>3D sketch · </span>0:09</small></span>
-        </button>
-        <button class="film" type="button" aria-haspopup="dialog"
-          data-webm="assets/showcase/ThreeCitiesSketch.webm" data-mp4="assets/showcase/ThreeCitiesSketch.mp4">
-          <span class="preview-frame"><img width="960" height="540" src="assets/showcase/ThreeCitiesSketch.jpg" alt=""></span>
-          <span><strong><span>Three </span>cities</strong><small><span>3D sketch · </span>0:30</small></span>
-        </button>
-        <button class="film" type="button" aria-haspopup="dialog"
-          data-webm="assets/showcase/KaiTakSketch.webm" data-mp4="assets/showcase/KaiTakSketch.mp4">
-          <span class="preview-frame"><img width="960" height="540" src="assets/showcase/KaiTakSketch.jpg" alt=""></span>
-          <span><strong>Kai Tak<span> Stadium</span></strong><small><span>3D sketch · </span>0:20</small></span>
-        </button>
-      </section>
+      <div class="kicker"><img width="58" height="32" src="assets/favicon.svg" alt=""> Architectural sketching</div>
+      <h1 id="project">Sketch Your <span>City<svg viewBox="0 0 160 17" aria-hidden="true"><path d="M1 13Q68 -2 157 5Q71 6 23 15Q80 3 153 10" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg></span></h1>
+      <p>Explore buildings from aerial images and point clouds. Move a roofline, connect corners and draw in 3D.</p>
+      <a id="openEditor" href="#editor">Open editor <i data-icon="right"></i></a>
     </div>
-    <div class="entry-panel">
-      <section class="login-card">
-        <div class="identity">
-          <img width="112" height="62" src="assets/favicon.svg" alt="">
-          <div><h1>Sketch Your City</h1><p>A Structural Line Sketch Editor Based on Any2Building</p></div>
-        </div>
-        <h2>Welcome Back</h2>
-        <p class="welcome">Log in to continue your city sketching journey.</p>
-        <form id="loginForm" method="dialog" autocomplete="off">
-          <label class="login-label" for="user">Username</label>
-          <div class="input-box"><i data-icon="user"></i>
-            <input type="text" id="user" placeholder="Enter your username" value="sketcher" maxlength="32" required spellcheck="false" autocapitalize="none" autocomplete="off">
-          </div>
-          <label class="login-label" for="password">Password</label>
-          <div class="input-box"><i data-icon="lock"></i>
-            <input type="password" id="password" placeholder="Enter your password" value="citydemo" maxlength="64" required autocomplete="off">
-            <button type="button" id="reveal" aria-label="Show password" aria-pressed="false"><i data-icon="eye"></i></button>
-          </div>
-          <div class="login-options">
-            <label><input type="checkbox" id="remember" checked>Remember me</label>
-            <button type="button" class="text-btn" id="forgot">Forgot password?</button>
-          </div>
-          <p id="loginAlert" role="status"></p>
-          <button type="submit" class="primary" id="signIn">Log In</button>
-        </form>
-        <div class="create">New here? <button class="text-btn" id="newAccount">Create account</button></div>
-        <noscript>Enable JavaScript to open the 3D editor.</noscript>
-      </section>
+    <div class="city-art">
+      <img width="2400" height="1000" src="assets/poster/district.png" alt="Line drawing of Kai Tak Stadium and the surrounding Hong Kong streets" fetchpriority="high">
+      <svg class="roof" viewBox="0 0 2400 1000" aria-hidden="true">
+        <g class="leaders" fill="none" stroke="#098c83" stroke-width="3.4" stroke-dasharray="11 10" opacity=".88">
+          <line x1="892.3" x2="892.3" y1="565.5" y2="410.5"/>
+          <line x1="1747.6" x2="1747.6" y1="488.0" y2="333.0"/>
+          <line x1="1293.1" x2="1293.1" y1="707.4" y2="552.4"/>
+          <line x1="1314.7" x2="1314.7" y1="364.6" y2="209.60000000000002"/>
+        </g>
+        <g id="roofLayer" transform="translate(0 -155)">
+          <g id="cover" stroke="#018c83" stroke-linejoin="round" stroke-linecap="round"><path fill="#fcfefb" stroke-width="5.4" fill-rule="evenodd" d="M896.0 552.1L900.3 542.9L908.2 529.5L925.8 510.4L948.6 488.8L973.2 467.3L999.1 446.3L1019.3 432.3L1031.8 425.5L1042.5 419.7L1060.3 411.5L1082.0 403.1L1100.7 396.9L1121.5 390.6L1151.1 383.6L1183.7 377.0L1217.4 371.7L1248.8 368.1L1281.8 365.6L1314.7 364.6L1363.1 365.2L1413.4 368.4L1448.9 370.6L1463.7 372.5L1523.3 381.8L1563.1 389.3L1608.3 399.5L1654.1 412.9L1681.7 425.1L1704.5 437.4L1720.3 448.5L1735.5 461.6L1739.7 467.0L1745.1 474.2L1747.6 488.0L1746.5 502.1L1739.1 517.3L1725.8 535.7L1715.1 546.1L1701.0 559.6L1682.4 577.9L1661.2 594.5L1638.8 612.1L1615.7 629.6L1587.3 645.0L1569.0 654.8L1559.6 659.9L1531.3 669.4L1495.6 680.2L1462.7 687.7L1446.2 690.7L1426.6 694.4L1383.9 701.2L1338.1 705.4L1293.1 707.4L1240.5 706.7L1187.7 703.5L1141.1 698.4L1119.7 695.1L1099.2 691.9L1058.7 683.6L1020.9 673.7L983.3 661.2L953.2 647.5L930.6 633.6L913.9 620.1L903.0 607.2L898.7 599.0L895.5 592.8L892.4 578.9L892.3 565.5Z M1030.9 545.8L1033.8 539.7L1039.1 530.6L1051.0 517.7L1066.3 503.2L1082.9 488.7L1100.4 474.5L1114.0 465.1L1122.4 460.6L1129.6 456.7L1141.6 451.1L1156.2 445.5L1168.8 441.3L1182.8 437.1L1202.8 432.3L1224.7 427.9L1247.5 424.3L1268.5 421.9L1290.8 420.2L1313.0 419.5L1345.6 419.9L1379.4 422.1L1403.4 423.6L1413.4 424.8L1453.5 431.2L1480.3 436.2L1510.8 443.1L1541.6 452.1L1560.2 460.3L1575.6 468.6L1586.2 476.1L1596.5 484.9L1599.3 488.5L1602.9 493.4L1604.6 502.6L1603.9 512.2L1598.9 522.4L1590.0 534.8L1582.7 541.8L1573.2 550.9L1560.7 563.2L1546.4 574.4L1531.3 586.3L1515.7 598.1L1496.6 608.4L1484.3 615.0L1478.0 618.4L1458.9 624.9L1434.8 632.2L1412.7 637.2L1401.6 639.3L1388.4 641.7L1359.6 646.3L1328.7 649.1L1298.4 650.5L1263.0 650.0L1227.4 647.9L1196.0 644.4L1181.6 642.2L1167.8 640.0L1140.5 634.4L1115.0 627.7L1089.7 619.4L1069.5 610.1L1054.2 600.8L1043.0 591.7L1035.7 583.0L1032.8 577.4L1030.6 573.2L1028.5 563.9L1028.4 554.9Z"/><path stroke-width="3.5" fill="none" d="M896.0 552.1L991.8 537.6L1030.9 545.8M908.2 529.5L1001.1 520.2L1039.1 530.6M948.6 488.8L1032.1 488.9L1066.3 503.2M999.1 446.3L1071.0 456.2L1100.4 474.5M1031.8 425.5L1096.1 440.3L1122.4 460.6M1060.3 411.5L1118.0 429.5L1141.6 451.1M1100.7 396.9L1149.0 418.3L1168.8 441.3M1151.1 383.6L1187.8 408.1L1202.8 432.3M1217.4 371.7L1238.7 399.0L1247.5 424.3M1281.8 365.6L1288.2 394.3L1290.8 420.2M1363.1 365.2L1350.7 393.9L1345.6 419.9M1448.9 370.6L1416.6 398.1L1403.4 423.6M1523.3 381.8L1473.8 406.7L1453.5 431.2M1608.3 399.5L1539.1 420.3L1510.8 443.1M1681.7 425.1L1595.5 440.0L1560.2 460.3M1720.3 448.5L1625.2 458.0L1586.2 476.1M1739.7 467.0L1640.0 472.2L1599.3 488.5M1747.6 488.0L1646.1 488.3L1604.6 502.6M1739.1 517.3L1639.6 510.9L1598.9 522.4M1715.1 546.1L1621.1 533.0L1582.7 541.8M1682.4 577.9L1596.0 557.4L1560.7 563.2M1638.8 612.1L1562.5 583.7L1531.3 586.3M1587.3 645.0L1522.9 609.0L1496.6 608.4M1559.6 659.9L1501.7 620.4L1478.0 618.4M1495.6 680.2L1452.5 636.0L1434.8 632.2M1446.2 690.7L1414.5 644.1L1401.6 639.3M1383.9 701.2L1366.6 652.1L1359.6 646.3M1293.1 707.4L1296.9 656.9L1298.4 650.5M1187.7 703.5L1215.9 653.9L1227.4 647.9M1119.7 695.1L1163.6 647.4L1181.6 642.2M1058.7 683.6L1116.7 638.6L1140.5 634.4M983.3 661.2L1058.8 621.4L1089.7 619.4M930.6 633.6L1018.3 600.2L1054.2 600.8M903.0 607.2L997.2 579.9L1035.7 583.0M895.5 592.8L991.4 568.8L1030.6 573.2M892.3 565.5L988.9 547.9L1028.4 554.9M991.8 537.6L995.0 530.5L1001.1 520.2L1014.6 505.5L1032.1 488.9L1051.0 472.4L1071.0 456.2L1086.5 445.5L1096.1 440.3L1104.3 435.8L1118.0 429.5L1134.7 423.1L1149.0 418.3L1165.0 413.5L1187.8 408.1L1212.8 403.0L1238.7 399.0L1262.8 396.2L1288.2 394.3L1313.5 393.5L1350.7 393.9L1389.3 396.4L1416.6 398.1L1428.0 399.5L1473.8 406.7L1504.4 412.5L1539.1 420.3L1574.3 430.6L1595.5 440.0L1613.0 449.4L1625.2 458.0L1636.9 468.0L1640.0 472.2L1644.2 477.7L1646.1 488.3L1645.3 499.1L1639.6 510.9L1629.4 525.0L1621.1 533.0L1610.3 543.3L1596.0 557.4L1579.8 570.2L1562.5 583.7L1544.8 597.1L1522.9 609.0L1508.9 616.5L1501.7 620.4L1479.9 627.7L1452.5 636.0L1427.2 641.8L1414.5 644.1L1399.5 646.9L1366.6 652.1L1331.4 655.4L1296.9 656.9L1256.4 656.4L1215.9 653.9L1180.1 650.0L1163.6 647.4L1147.9 645.0L1116.7 638.6L1087.7 631.0L1058.8 621.4L1035.7 610.8L1018.3 600.2L1005.5 589.8L997.2 579.9L993.8 573.6L991.4 568.8L988.9 558.2L988.9 547.9Z"/></g>
+          <g fill="#fff" stroke="#007f78" stroke-width="5">
+            <circle cx="892.3" cy="565.5" r="11"/>
+            <circle cx="1747.6" cy="488.0" r="11"/>
+            <circle cx="1293.1" cy="707.4" r="11"/>
+            <circle cx="1314.7" cy="364.6" r="11"/>
+          </g>
+        </g>
+      </svg>
+      <button role="slider" type="button" id="lift" aria-label="Lift or lower the stadium roof" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-orientation="vertical" aria-valuetext="60% raised">
+        <span class="drag-knob"><i data-icon="lift"></i></span><span class="drag-label">Drag roof</span>
+      </button>
+      <small class="geo">Kai Tak Stadium <span>/</span> Hong Kong</small>
     </div>
-  </div>
+  </section>
+  <section class="showcase" aria-labelledby="filmsTitle">
+    <div class="section-head"><h2 id="filmsTitle">Sketch films</h2><div class="rule"></div></div>
+    <div class="films">
+      <button class="film" type="button" aria-haspopup="dialog" aria-label="Play Seven buildings, 9 seconds"
+        data-webm="assets/showcase/SevenBuildingsSketch.webm" data-mp4="assets/showcase/SevenBuildingsSketch.mp4" data-poster="assets/showcase/SevenBuildingsSketch.jpg">
+        <img width="1320" height="520" src="assets/poster/film0.png" alt="">
+        <span class="play"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.9a1 1 0 0 1 1.5-.9l14 8.1a1 1 0 0 1 0 1.8L7.5 21A1 1 0 0 1 6 20.1Z" fill="currentColor"/></svg></span>
+        <strong>Seven buildings</strong><small>0:09</small>
+      </button>
+      <button class="film" type="button" aria-haspopup="dialog" aria-label="Play Three cities, 30 seconds"
+        data-webm="assets/showcase/ThreeCitiesSketch.webm" data-mp4="assets/showcase/ThreeCitiesSketch.mp4" data-poster="assets/showcase/ThreeCitiesSketch.jpg">
+        <img width="1320" height="520" src="assets/poster/film1.png" alt="">
+        <span class="play"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.9a1 1 0 0 1 1.5-.9l14 8.1a1 1 0 0 1 0 1.8L7.5 21A1 1 0 0 1 6 20.1Z" fill="currentColor"/></svg></span>
+        <strong>Three cities</strong><small>0:30</small>
+      </button>
+      <button class="film" type="button" aria-haspopup="dialog" aria-label="Play Kai Tak Stadium, 20 seconds"
+        data-webm="assets/showcase/KaiTakSketch.webm" data-mp4="assets/showcase/KaiTakSketch.mp4" data-poster="assets/showcase/KaiTakSketch.jpg">
+        <img width="1320" height="520" src="assets/poster/film2.png" alt="">
+        <span class="play"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.9a1 1 0 0 1 1.5-.9l14 8.1a1 1 0 0 1 0 1.8L7.5 21A1 1 0 0 1 6 20.1Z" fill="currentColor"/></svg></span>
+        <strong>Kai Tak Stadium</strong><small>0:20</small>
+      </button>
+    </div>
+  </section>
+  <section class="gallery" aria-labelledby="galleryTitle">
+    <div class="section-head">
+      <h2 id="galleryTitle">Image to sketch</h2><div class="rule"></div>
+      <button id="viewAll" type="button" aria-haspopup="dialog">View all 13 <i data-icon="right"></i></button>
+    </div>
+    <div class="pairs">
+      <button class="pair" type="button" data-example="image-1" aria-haspopup="dialog" aria-label="Compare the image and 3D sketch of Calgary">
+        <span class="pair-visual">
+          <span class="photo-frame"><img width="160" height="160" src="assets/samples/image-1.jpg" alt=""></span>
+          <i data-icon="right"></i>
+          <canvas width="320" height="220" aria-hidden="true"></canvas>
+        </span>
+        <span class="pair-caption">Calgary<i data-icon="full"></i></span>
+      </button>
+      <button class="pair" type="button" data-example="image-2" aria-haspopup="dialog" aria-label="Compare the image and 3D sketch of Adelaide">
+        <span class="pair-visual">
+          <span class="photo-frame"><img width="160" height="160" src="assets/samples/image-2.jpg" alt=""></span>
+          <i data-icon="right"></i>
+          <canvas width="320" height="220" aria-hidden="true"></canvas>
+        </span>
+        <span class="pair-caption">Adelaide<i data-icon="full"></i></span>
+      </button>
+      <button class="pair" type="button" data-example="prior-2" aria-haspopup="dialog" aria-label="Compare the image and 3D sketch of Hong Kong">
+        <span class="pair-visual">
+          <span class="photo-frame"><img width="160" height="160" src="assets/samples/prior-2.jpg" alt=""></span>
+          <i data-icon="right"></i>
+          <canvas width="320" height="220" aria-hidden="true"></canvas>
+        </span>
+        <span class="pair-caption">Hong Kong<i data-icon="full"></i></span>
+      </button>
+      <button class="pair" type="button" data-example="prior-1" aria-haspopup="dialog" aria-label="Compare the image and 3D sketch of San Francisco">
+        <span class="pair-visual">
+          <span class="photo-frame"><img width="160" height="160" src="assets/samples/prior-1.jpg" alt=""></span>
+          <i data-icon="right"></i>
+          <canvas width="320" height="220" aria-hidden="true"></canvas>
+        </span>
+        <span class="pair-caption">San Francisco<i data-icon="full"></i></span>
+      </button>
+    </div>
+  </section>
+  <footer class="credits">
+    <span>Built on <a href="https://henryhoou.github.io/Any2Building/" target="_blank" rel="noopener">Any2Building <i data-icon="external"></i></a></span>
+    <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Map data © OpenStreetMap contributors</a>
+  </footer>
+  <noscript>Enable JavaScript to explore the sketches, watch the films and open the editor.</noscript>
 </main>
 
 <div id="studio" hidden>
@@ -81,7 +130,7 @@
       <button id="reset" title="Reset sketch" aria-label="Reset sketch"><i data-icon="reset"></i><span>Reset</span></button>
       <button id="help" title="Editor guide" aria-label="Help"><i data-icon="help"></i></button>
       <button id="export" class="primary" title="Export sketch" aria-label="Export sketch"><i data-icon="export"></i><span>Export</span></button>
-      <button id="account" aria-label="Profile and log out" title="Profile and log out">S</button>
+      <button id="overview" aria-label="Back to project overview" title="Back to project overview"><i data-icon="home"></i><span>Overview</span></button>
     </nav>
   </header>
   <main class="shell">

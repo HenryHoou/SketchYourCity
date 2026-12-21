@@ -1,4 +1,8 @@
 const paths = {
+  right:'<path d="M4 12h16m-7-7 7 7-7 7"/>',
+  left:'<path d="M20 12H4m7-7-7 7 7 7"/>',
+  external:'<path d="M5 19 19 5M6 5h13v13"/>',
+  lift:'<path d="M12 2v20m-5-15 5-5 5 5M7 17l5 5 5-5"/>',
   input:'<path d="m12 3 9 5-9 5-9-5 9-5Z M3 12l9 5 9-5 M3 16l9 5 9-5"/>',
   cube:'<path d="m12 2 9 5v10l-9 5-9-5V7l9-5Z M3 7l9 5 9-5 M12 12v10"/>',
   sketch:'<path d="m3 20 6-9 5 4 7-12"/><circle cx="3" cy="20" r="2" fill="white"/><circle cx="9" cy="11" r="2" fill="white"/><circle cx="14" cy="15" r="2" fill="white"/><circle cx="21" cy="3" r="2" fill="white"/>',

@@ -1,8 +1,8 @@
 # Sketch Your City
 
-[Open the 3D sketch editor](https://henryhoou.github.io/SketchYourCity/)
+[View the project poster](https://henryhoou.github.io/SketchYourCity/)
 
-This sketching course project turns building geometry into editable 3D line drawings. Click **Log In** with the prefilled demo credentials. Use **City blocks** to explore Adelaide, Wellington or Tokyo.
+This sketching course project turns building geometry into editable 3D line drawings. On the poster, drag the stadium roof, watch three short films or explore 13 image studies. Drag the sketch in a study to orbit it. Select **Open editor** to enter the [3D workspace](https://henryhoou.github.io/SketchYourCity/#editor) directly. Use **City blocks** to explore Adelaide, Wellington or Tokyo.
 
 ## Sketching
 
@@ -21,7 +21,7 @@ Source triangles serve as a read-only depth reference. The editor computes adjac
 
 ## Local demo and development
 
-This static site has no authentication service. Demo nicknames organize saved sample edits in local browser storage. They provide no access control. Import files stay in memory, so export any changes before leaving or changing profiles.
+Select **Overview** to return to the poster. Returning to the editor in the same tab preserves the current scene, imports and undo history. Sample edits persist in local browser storage, including those in the previously selected workspace. Export any changes to imported files before reloading or closing the tab.
 
 Serve the repository root with `python3 -m http.server 8000 --bind 127.0.0.1` and open [the local site](http://127.0.0.1:8000/). Run `node tests/sketch.mjs` with Node 22 to check geometry, clipping, all sample views and line exports.
 

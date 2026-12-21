@@ -24,7 +24,7 @@ function toast(s){
   clearTimeout(notice);notice=setTimeout(()=>el.classList.remove('show'),2600);
 }
 
-async function load(id){
+export async function load(id){
   const r=await fetch(prefix+id+'.json');
   if(!r.ok)throw Error('Sample unavailable. Refresh to retry.');
   return r.json();
@@ -87,6 +87,10 @@ function reset(){
 
 export async function start(name,openDialog){
   profile=name;dialog=openDialog;
+  if(current){
+    resize();schedule();
+    return;
+  }
   $('observation').value='prior';
   $('loading').hidden=false;
   try{
@@ -102,14 +106,11 @@ function loadError(){
   $('loading').innerHTML='Could not load samples. <button id="retry" class="text-btn">Try again</button>';
   $('retry').onclick=()=>start(profile,dialog);
 }
-export function stop(){
-  ticket++;setAuto(false);models.clear();entries=[];current=null;scene=null;
-  pointers.clear();gesture=null;clearSelection();wire=false;tool='select';axis=2;plane='view';
-  $('samples').replaceChildren();$('preview').replaceChildren();$('inspector').replaceChildren();
-  $('observation').querySelector('[value=local]').disabled=true;
-  $('loading').textContent='Loading sample…';closePanel();
-  $('viewport').classList.remove('expanded');$('toast').classList.remove('show');
-  ctx.clearRect(0,0,W,H);
+// Keep imports, camera and undo history while the project poster is visible.
+export function suspend(){
+  setAuto(false);expand(false);
+  pointers.clear();gesture=null;hover=null;
+  $('toast').classList.remove('show');
 }
 
 async function loadGroup(next,pick=null){
@@ -245,7 +246,7 @@ function resize(){
 function schedule(){if(!raf)raf=requestAnimationFrame(render)}
 function render(t){
   raf=0;
-  if(!current||!W||!H)return;
+  if(!current||!W||!H||$('studio').hidden)return;
   if(auto){
     if(lastTime)view.a+=Math.min(50,t-lastTime)*.00033;
     lastTime=t;schedule();
@@ -659,7 +660,7 @@ function keyboard(e){
   }
 }
 
-// Bind once, including across local profile changes.
+// Bind once, including when returning from the poster.
 for(const [name,label,shortcut] of tools){
   const b=document.createElement('button');
   b.dataset.tool=name;b.title=label+' ('+shortcut+')';b.setAttribute('aria-label',label);
