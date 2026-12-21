@@ -36,6 +36,31 @@ function dialog(title,content){
   if(!modal.open)modal.showModal();
 }
 $('dismiss').onclick=()=>modal.close();
+for(const button of document.querySelectorAll('.film')){
+  button.onclick=()=>{
+    const title=button.querySelector('strong').textContent;
+    dialog(title,'<video controls playsinline></video><p hidden>Video unavailable. <a>Open the MP4</a></p>');
+    const video=modal.querySelector('video');
+    video.setAttribute('aria-label','Any2Building · '+title);
+    video.poster=button.querySelector('img').src;
+    const fallback=video.nextElementSibling;
+    fallback.querySelector('a').href=button.dataset.mp4;
+    // Defer both formats until the visitor chooses a film.
+    for(const format of ['webm','mp4']){
+      const source=document.createElement('source');
+      source.src=button.dataset[format];
+      source.type=format==='webm'?'video/webm; codecs="vp9"':'video/mp4';
+      if(format==='mp4')source.onerror=()=>{fallback.hidden=false};
+      video.append(source);
+    }
+    modal.addEventListener('close',()=>{
+      video.pause();video.replaceChildren();video.load();video.remove();
+    },{once:true});
+    video.play().catch(error=>{
+      if(error.name==='NotSupportedError')fallback.hidden=false;
+    });
+  };
+}
 modal.addEventListener('click',e=>{
   if(e.target!==modal)return;
   const b=modal.getBoundingClientRect();

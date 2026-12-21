@@ -32,8 +32,26 @@ input[type=checkbox]:checked::after{content:"";width:53%;height:28%;border:solid
   box-shadow:0 14px 28px #123b5c1a,0 2px 6px #33577108,inset 0 0 0 1px #fff;
   border:1px solid #fff;overflow:hidden;border-radius:clamp(19px,1.8vw,32px)
 }
-.intro{display:grid;place-items:center;background:linear-gradient(130deg,#eff5fa,#f6f9fc);outline:1px solid #cfdee8}
-.intro img{width:100%;height:auto;display:block}
+.intro{position:relative;container-type:inline-size;display:grid;place-items:center;background:linear-gradient(130deg,#eff5fa,#f6f9fc);outline:1px solid #cfdee8}
+.intro .illustration{width:100%;height:auto;display:block}
+.films{position:absolute;bottom:3.5cqw;inset-inline:5.6cqw;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2cqw}
+.film{background:#ffffffef;border:1px solid #c8dce5;border-radius:2cqw;box-shadow:0 5px 14px #123b5c14;padding:1.1cqw;justify-content:flex-start;text-align:left;gap:1.6cqw}
+.film:hover:not(:disabled){background:white;border-color:var(--accent);box-shadow:0 6px 18px #008e8424}
+.film strong{display:block;font-size:max(12px,1.98cqw);font-weight:640;line-height:1.25;letter-spacing:-.025em}
+.film small{display:block;color:#526e80;font-size:max(11px,1.64cqw);margin-top:.55cqw}
+.preview-frame{position:relative;display:grid;place-items:center;flex:none;width:34%;border-radius:1.2cqw;overflow:hidden;background:#e2edf2}
+.preview-frame img{width:100%;height:auto}
+.preview-frame::before,.preview-frame::after{content:"";position:absolute}
+.preview-frame::before{width:30%;aspect-ratio:1;border-radius:50%;background:#082a40d9;box-shadow:0 1px 6px #09264026}
+.preview-frame::after{width:10%;aspect-ratio:.8;background:#fff;clip-path:polygon(0 0,100% 50%,0 100%);transform:translateX(10%)}
+.film:hover .preview-frame::before{background:var(--teal)}
+@media(min-width:851px){
+  @container(max-width:580px){
+    .films{inset-inline:3cqw;bottom:2.5cqw;gap:1.5cqw}
+    .film{gap:1.25cqw}
+    .preview-frame{width:27%}
+  }
+}
 .entry-panel{container-type:inline-size;min-width:0}
 .login-card{min-height:100%;background:linear-gradient(145deg,#f8f9fc,#fbfbfd 54%,#f8fafc);padding:8.55cqw 8.95cqw 5.75cqw;display:flex;flex-direction:column}
 .identity{display:flex;align-items:center;gap:3.35cqw;white-space:nowrap}
@@ -74,6 +92,12 @@ input[type=checkbox]:checked::after{content:"";width:53%;height:28%;border:solid
   #login{padding:24px 0}
   .entry{width:min(92vw,490px);display:flex;flex-direction:column;gap:24px}
   .intro{order:2;width:100%}
+  .films{position:static;grid-row:1;width:100%;padding:4cqw 4cqw 0;gap:3cqw}
+  .film{flex-direction:column;align-items:stretch;padding:2cqw 2cqw 3cqw;gap:2.5cqw;border-radius:3cqw}
+  .film span+span{padding-inline:1cqw}
+  .film strong{font-size:max(12px,3.3cqw)}
+  .film small{font-size:max(11px,2.85cqw)}
+  .preview-frame{width:100%;border-radius:2cqw}
   .login-card{padding:8.6cqw 6.6cqw 6cqw}
   .login-card h2{font-size:max(26px,6.25cqw)}
   .identity h1{font-size:6.3cqw}
@@ -212,6 +236,11 @@ dialog p,dialog li{color:#425c70;font-size:14px;line-height:1.65;margin:10px 0}
 dialog ul{padding-left:20px}
 dialog .primary,dialog .secondary{min-height:40px;width:100%;margin-top:14px}
 dialog button svg{width:20px;height:20px}
+dialog:has(video){width:min(94vw,150dvh,1120px);max-width:none;max-height:96dvh;padding:clamp(10px,2vw,20px)}
+dialog:has(video) .dialog-title{margin-bottom:10px}
+dialog:has(video) h2{font-size:clamp(16px,2.5vw,21px)}
+dialog video{display:block;width:100%;max-height:calc(95dvh - 90px);aspect-ratio:16/9;border-radius:10px;background:#091f2d}
+dialog video:fullscreen{max-height:none;border-radius:0}
 dialog input{display:block;width:100%;margin-top:7px;height:42px}
 .formats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-block:18px}
 .formats button{flex-direction:column;align-items:start;font-size:12px;padding:15px;background:#f6f9fa;border:1px solid var(--line)}
