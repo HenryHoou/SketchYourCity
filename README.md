@@ -2,7 +2,7 @@
 
 [View the project poster](https://henryhoou.github.io/SketchYourCity/)
 
-This sketching course project turns building geometry into editable 3D line drawings. On the poster, drag the stadium roof, watch three short films or explore 13 image studies. Drag the sketch in a study to orbit it. Select **Open editor** to enter the [3D workspace](https://henryhoou.github.io/SketchYourCity/#editor) directly. Use **City blocks** to explore Adelaide, Wellington or Tokyo.
+This sketching course project turns building geometry into editable 3D line drawings. On the poster, drag the stadium roof, play the [30-second overview](assets/showcase/OverviewSketch.mp4) and three case studies, or explore 13 image pairs. Enlarge the architecture diagram and editor captures to inspect the individual strokes. The [A2 poster](assets/poster/SketchYourCity_Poster_A2.pdf) is ready to print. Drag the sketch in a study to orbit it. Select **Open editor** to enter the [3D workspace](https://henryhoou.github.io/SketchYourCity/#editor) directly. Use **City blocks** to explore Adelaide, Wellington or Tokyo.
 
 ## Sketching
 

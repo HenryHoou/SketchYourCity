@@ -11,6 +11,16 @@ function dialog(title,content){
   if(!modal.open)modal.showModal();
 }
 $('dismiss').onclick=()=>modal.close();
+for(const button of document.querySelectorAll('.shot')){
+  button.onclick=()=>{
+    const image=button.querySelector('img');
+    dialog(button.getAttribute('aria-label'),'<div class="enlargement"><img></div>');
+    const full=modal.querySelector('.enlargement img');
+    full.src=image.currentSrc||image.src;
+    full.alt=image.alt;
+    full.onclick=()=>full.classList.toggle('actual-size');
+  };
+}
 for(const button of document.querySelectorAll('.film, .overview-film')){
   button.onclick=()=>{
     const title=button.querySelector('strong').textContent;
