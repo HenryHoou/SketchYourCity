@@ -544,12 +544,25 @@ dialog:has(.enlargement) .dialog-title{margin:0 0 10px}
 .visit b{font-size:clamp(14px,1.32vw,22px);letter-spacing:-.025em}
 .visit a{font-size:clamp(13px,1.12vw,19px);font-weight:530}
 .sources{flex-direction:column;gap:1px;align-items:end}
-.sources b{font-size:clamp(15px,1.2vw,20px);margin-bottom:3px}
-.sources>a{color:inherit}
+.sources .contributors{font-size:clamp(15px,1.2vw,20px);margin-bottom:3px}
+.code-links{display:grid;grid-template-columns:auto auto;column-gap:1em;align-items:baseline;font-size:clamp(12px,1vw,16px);letter-spacing:-.012em}
+.code-links b{text-align:right}
+.code-links a{display:inline-flex;align-items:center;gap:.3em;color:#00766c;font-weight:550}
+.attribution{margin-top:4px}
+.credits .attribution a:last-child{color:inherit;font-weight:450}
 .download-poster{border:1px solid #b1ceca;color:#00695e;border-radius:8px;display:inline-flex;gap:8px;align-items:center;padding:10px 15px;font-weight:600;font-size:15px}
 .download-poster:hover{background:#e5f3f0;text-decoration:none}
+@media screen and (min-width:761px) and (max-width:1250px){
+  .credits{display:grid;grid-template-columns:auto auto;gap:10px}
+  .sources{grid-column:2;grid-row:1/3;align-self:center}
+  .download-poster{justify-self:start}
+  .code-links{grid-template-columns:auto;justify-items:end}
+  .code-links b:nth-of-type(2){margin-top:4px}
+}
 @media screen and (max-width:930px){
-  .credits{flex-wrap:wrap;gap:14px}
+  .visit img{width:76px;height:auto}
+  .visit{gap:7px}
+  .visit a{font-size:11px}
   .download-poster{font-size:13px;padding:9px}
 }
 @media screen and (min-width:761px){
@@ -585,6 +598,9 @@ dialog:has(.enlargement) .dialog-title{margin:0 0 10px}
   .project-url{font-size:clamp(11px,3.62vw,18px)}
   .credits{flex-direction:column;align-items:start;gap:13px}
   .sources{align-items:start}
+  .code-links{grid-template-columns:auto;font-size:clamp(11px,3.55vw,15px)}
+  .code-links b{text-align:left;margin-top:6px}
+  .attribution{margin-top:10px}
   .shot i{bottom:5px;right:5px;width:23px;height:23px}
   .shot i svg{width:14px;height:14px}
   .films{grid-template-columns:1fr;gap:18px}
@@ -634,6 +650,8 @@ dialog:has(.enlargement) .dialog-title{margin:0 0 10px}
   .annotation h3{font-size:23px}
   .ridge figcaption,.annotation p{font-size:19px}
   .credits{font-size:18px;padding:12px 0 0}
+  .code-links{font-size:21px;line-height:1.65}
+  .attribution{font-size:16px}
   .visit img{width:121px;height:121px}
   .visit b{font-size:22px}
   .visit a{font-size:19px}
